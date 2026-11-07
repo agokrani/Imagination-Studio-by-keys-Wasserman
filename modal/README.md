@@ -25,9 +25,12 @@ Do not share API tokens or put credentials in JSON configs. Modal authenticates 
 or access keys are passed to the rendering subprocess.
 
 The runner creates `studio-h3-models` and `studio-h3-outputs` in the selected environment. Preparation uses CPU
-compute. Rendering requests one B200, falling back to an H200, with 256 GiB host RAM, at most one GPU container
+compute. Rendering requests one H100 (80 GB), with 256 GiB host RAM, at most one GPU container
 per app, no application retries, and a 24-hour ceiling. Modal compute and storage charges apply. Concurrent
 preparation and rendering against the same model volume are unsupported; prepare first, then render.
+
+ComfyUI uses CPU offloading with 8 GB of GPU headroom. The Studio memory guard uses a 180,000 MB host-RAM
+budget for this offloaded route; it remains bounded by available host RAM. There is no GPU fallback.
 
 Models are downloaded directly from Comfy Org's MiniMax H3 repository at revision
 `912b6e38b2092ec4d2e86d24183e0d59ea059d48`. Preparation checks every required file's size and SHA-256 against

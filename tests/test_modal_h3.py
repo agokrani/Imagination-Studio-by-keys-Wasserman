@@ -52,9 +52,12 @@ def test_packs_real_files_relative_to_config_without_sending_client_paths(tmp_pa
 def test_mode_environment_clears_inherited_turbo_and_other_conditioning(monkeypatch):
     for key, value in {"REF_TURBO": "1", "LAST_FRAME": "old.png", "LORA": "old.safetensors",
                        "SPARK_REF_CFG": "5", "REF_VIDEO_SOUND": "1", "PROMPT_FILE": "old.txt",
-                       "MODAL_TOKEN_SECRET": "test-placeholder"}.items():
+                       "MODAL_TOKEN_SECRET": "test-placeholder", "STUDIO_ROOM_MB": "999999",
+                       "SPARK_COMFY_ARGS": "--gpu-only"}.items():
         monkeypatch.setenv(key, value)
     env = H.environment(first_frame(), "/inputs")
+    assert env["STUDIO_ROOM_MB"] == "180000"
+    assert env["SPARK_COMFY_ARGS"] == "--use-pytorch-cross-attention --reserve-vram 8"
     assert env["REF_TURBO"] == "0"
     assert env["STEPS"] == "25"
     assert env["FIRST_FRAME"] == "/inputs/portrait.png"

@@ -28,7 +28,7 @@ def prepare(mode: str):
     return h3.prepare.local(mode)
 
 
-@app.function(image=h3.image, volumes={"/weights": h3.weights, "/renders": h3.outputs}, gpu=["B200", "H200"],
+@app.function(image=h3.image, volumes={"/weights": h3.weights, "/renders": h3.outputs}, gpu=h3.GPU,
               cpu=(4, 4), memory=(262144, 262144), timeout=86400, max_containers=1,
               single_use_containers=True, retries=0)
 def render(job_id: str, config: dict, run_id: str):

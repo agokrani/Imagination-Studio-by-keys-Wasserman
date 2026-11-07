@@ -19,6 +19,7 @@ from h3_support import COMFY_COMMIT, MODEL_REVISION, environment, inspect_output
 ROOT = HERE.parent
 MANIFEST = json.loads((HERE / "models.json").read_text())
 app = modal.App("studio-h3-batch")
+GPU = "H100"
 weights = modal.Volume.from_name(os.environ.get("STUDIO_MODELS_VOLUME", "studio-h3-models"), create_if_missing=True)
 outputs = modal.Volume.from_name(os.environ.get("STUDIO_OUTPUTS_VOLUME", "studio-h3-outputs"), create_if_missing=True)
 volume_env = {name: os.environ.get(name, default) for name, default in (
@@ -68,7 +69,7 @@ def prepare(mode: str):
     return result
 
 
-@app.function(image=image, volumes={"/weights": weights, "/renders": outputs}, gpu=["B200", "H200"],
+@app.function(image=image, volumes={"/weights": weights, "/renders": outputs}, gpu=GPU,
               cpu=(4, 4), memory=(262144, 262144), timeout=86400, max_containers=1,
               single_use_containers=True, retries=0)
 def render(config: dict, files: dict[str, bytes], run_id: str):

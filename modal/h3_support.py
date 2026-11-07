@@ -74,7 +74,8 @@ def environment(config, inputs):
     env = {key: value for key, value in os.environ.items() if key in system}
     mode = config["mode"]
     env.update(PREFIX="/opt/studio-runtime", SPARK_MODELS="/weights", SPARK_ENGINE="comfy", SPARK_BASE="h3",
-               SPARK_SPARSITY="0", SPARK_COMFY_ARGS="--use-pytorch-cross-attention", REF_SIZE="max",
+               SPARK_SPARSITY="0", SPARK_COMFY_ARGS="--use-pytorch-cross-attention --reserve-vram 8",
+               STUDIO_ROOM_MB="180000", REF_SIZE="max",
                REF_TURBO="1" if mode == "reference-turbo" else "0", ENGINE="fasth3",
                SPARK_VAE="minimax_h3_video_vae_fp16.safetensors" if mode == "first-frame"
                else "minimax_h3_video_vae_int8_convrot.safetensors",
